@@ -1113,7 +1113,8 @@
     .app.free .loose-types { flex-wrap:wrap; }
     .app.free .loose-type { width:min(16%,55px); font-size:clamp(21px,2.4vw,32px); }
     .undo-free { border:none; border-bottom:1px solid var(--line); color:#666; font:16px var(--serif); padding:4px 0; margin:0 0 10px; background:transparent; cursor:pointer; }
-    .free-open { outline:1px dashed #aaa; outline-offset:-6px; }
+    .free-open { outline-offset:-6px; }
+#app .cycle-types {background:none;color:#777;font:inherit;font-size:16px;padding:4px;white-space:nowrap}
     .free-open.is-hover { outline:2px solid #777; }
     .print-layout .print-word.impression { display:grid; width:98%; height:auto; aspect-ratio:1; gap:3%; grid-template:repeat(3,1fr)/repeat(3,1fr); container-type:inline-size; }
     .print-layout .impression .print-char { width:100%; height:100%; font-size:19cqw; }
@@ -1272,10 +1273,19 @@
       inset:auto 1.75vw max(1.1dvh,env(safe-area-inset-bottom)) 2.9vw;
       padding:0; background:none; z-index:46;
     }
-    #stepsNav .page-turn {
+    #stepsNav .page-arrow {
       min-height:44px; width:clamp(74px,min(10.6vw,19dvh),190px); aspect-ratio:134/72;
       background:none; padding:0; border:0; display:grid; align-items:center; box-shadow:none;
     }
+    #stepsNav .page-arrow::before {
+      content:""; display:block; width:100%; aspect-ratio:134/72;
+      clip-path:polygon(0 50%,52% 0,52% 29%,100% 29%,100% 71%,52% 71%,52% 100%);
+      background:linear-gradient(#fff7,#fff7),var(--flecks) center/225px 79px #d4d4d4;
+      background-blend-mode:normal,multiply; transition:filter .2s;
+    }
+    #stepNext::before { transform:scaleX(-1); }
+    #stepsNav .page-arrow:is(:hover,:focus-visible):enabled::before { filter:brightness(.83); }
+    #stepsNav .page-arrow:active:enabled::before {filter:brightness(.74);}
     #stepsNav .review-back {background:#fff; color:#777; font-family:var(--serif);}
     .app[lang="en"] .top-meta {font-size:calc(var(--menu-type)*.91);}
     .app[lang="en"] .type-side .tool,.app[lang="en"] .demo-toggle {font-size:clamp(15px,1.2vw,19px);}
@@ -1288,7 +1298,7 @@
       .app:not([data-phase="intro"]) {--nav-h:70px;--heading-cell:3.85vw;--menu-type:2.36vw;}
       .app .topbar { position:sticky; padding:0 3vw; }
       #stepsNav {bottom:max(5px,env(safe-area-inset-bottom));left:4vw;right:4vw;}
-      #stepsNav .page-turn {width:clamp(65px,15vw,83px);}
+      #stepsNav .page-arrow {width:clamp(65px,15vw,83px);}
       #stepsNav::before {content:"";position:absolute;inset:-5px -4vw calc(-6px - env(safe-area-inset-bottom));background:#fff;z-index:-1;}
     }
     @media(max-width:710px) {
@@ -1834,14 +1844,14 @@
       .care-side .care-tool {font-size:15px;gap:.2em}
       .care-side .care-tool svg {width:31px}
       .step-actions {font-size:15px;gap:.28em}
-      #stepsNav .page-turn {width:54px}
+      #stepsNav .page-arrow {width:54px}
     }
     @media(max-height:510px) and (orientation:landscape){
       #dayMenu {gap:5px}
       .choice.is-active:has(#dayMenu:not([hidden])) {padding-block:6px 48px}
     }
-    #stepsNav button.page-turn:is(:hover,:focus-visible) {box-shadow:none}
-    #stepsNav button.page-turn:focus-visible {outline:1px dashed #888}
+    #stepsNav button.page-arrow:is(:hover,:focus-visible) {box-shadow:none}
+    #stepsNav button.page-arrow:focus-visible {outline:1px dashed #888}
     #dayMenu .choice-actions #firstDay,#dayMenu .choice-actions #newDay,#dayMenu .choice-actions #resumeJob {animation:none!important}
     .app .choice #dayMenu .choice-actions button:is(:hover,:focus-visible) {color:#555;background:none}
     .scene .radical,.scene .order-details,.scene .result-note,.scene .filing .guide-link,.work-tip {
@@ -1858,7 +1868,7 @@
     .app.is-review .recalled {background:white}
     .recalled .extract.out,.recalled .care-cell.out {visibility:hidden}
     .recalled .is-low::before {color:white}
-    .app.is-review .recalled .page-turn {pointer-events:none}
+    .app.is-review .recalled .page-arrow {pointer-events:none}
     .step-actions {background:white}
     @media(min-width:821px){
       .app:not([data-phase="intro"]) .stage {padding-bottom:clamp(38px,6dvh,72px)}
@@ -1908,7 +1918,7 @@
     .app .topbar .top-meta {gap:clamp(19px,2.25vw,48px);color:#5e5e5e;letter-spacing:.025em}
     .topbar :is(#timerLabel,.work-lang) {font-family:Georgia,serif;font-size:.97em}
     .app:not([data-phase=intro]) #stepsNav {left:var(--edge);right:var(--edge);bottom:max(2.3dvh,env(safe-area-inset-bottom))}
-    #stepsNav .page-turn {width:clamp(70px,min(7.1vw,12.5dvh),135px)}
+    #stepsNav .page-arrow {width:clamp(70px,min(7.1vw,12.5dvh),135px)}
     #stepsNav .step-actions {gap:clamp(14px,2vw,38px);font-size:var(--copy)}
     #stepsNav .step-actions .review-back {padding:0;min-height:40px;border-color:#bbb;color:#585858}
     .app .scene:not(.intro) :is(.day-progress,.order-details,.result-note,.print-meter-head,.query-note,.filing-verse,.demo-toggle,.undo-free,.library-link) {
@@ -2027,7 +2037,7 @@
       .app:not([data-phase=intro]) .topbar {padding-inline:var(--edge);align-items:flex-start;flex-direction:column;justify-content:center;gap:3px}
       .app .topbar .top-meta {width:100%;gap:0;justify-content:space-between}
       .app:not([data-phase=intro]) #stepsNav {bottom:max(4px,env(safe-area-inset-bottom))}
-      #stepsNav .page-turn {width:clamp(54px,14vw,72px)}
+      #stepsNav .page-arrow {width:clamp(54px,14vw,72px)}
       #stepsNav::before {left:-6vw;right:-6vw}
       #stepsNav .step-actions {gap:13px;font-size:16px}
       .app .scene:not(.intro) {padding:16px var(--edge) 20px}
@@ -2269,7 +2279,7 @@
       .app:not([data-phase=intro]) .stage {min-height:0;height:calc(100dvh - var(--nav-h));padding:0;overflow:hidden}
       .app:not([data-phase=intro]) .scene:not(.intro) {height:calc(100% - 48px);min-height:0;padding:4px var(--edge);overflow:auto;align-content:safe center}
       .app:not([data-phase=intro]) #stepsNav {bottom:2px}
-      #stepsNav .page-turn{width:54px;height:38px}
+      #stepsNav .page-arrow{width:54px;height:38px}
       .app .scene :is(.hunt-layout,.type-layout,.care-layout,.print-layout,.filing,.return-layout) {display:grid;grid-template-columns:50% 45%;align-items:center;gap:5%;height:auto;min-height:100%;width:100%}
       .app .scene :is(.hunt-side,.care-side,.type-side){order:1}
       .app .scene .hunt-layout .wheel-zone,.app .scene .type-layout .type-stage,
@@ -2518,16 +2528,6 @@
     .work-tip {width:max-content;box-sizing:border-box;padding:2px 4px;border:none;box-shadow:none;background:#fff;color:#777;font:400 clamp(15px,1.22vw,20px)/1.5 var(--serif);-webkit-text-stroke:.003em;text-align:center;text-wrap:balance}
     /* 工序导航与宋体字重 */
     .app .front #registerButton {font:400 clamp(16px,1.48vw,25px)/1.3 var(--serif);width:3.3em;flex:none;color:#777;white-space:nowrap}
-    .app #stepsNav button.page-turn{
-      width:auto;height:auto;aspect-ratio:auto;min-height:42px;min-width:3.4em;
-      padding:0;white-space:nowrap;border:none;background:none;box-shadow:none;
-      font:400 clamp(18px,1.55vw,28px)/1.4 var(--serif);
-      letter-spacing:.07em;color:#888;transition:color .2s;cursor:pointer
-    }
-    #stepsNav #stepBack{justify-items:start}
-    #stepsNav #stepNext{justify-items:end}
-    .app #stepsNav button.page-turn:is(:hover,:focus-visible):enabled{color:#686868}
-    .app #stepsNav button.page-turn:disabled{cursor:default}
     .app #stepsNav .step-actions {color:#888}
     .app #stepsNav .step-actions .review-back {color:#888}
     .app:not([data-phase=intro]),#library {
@@ -2566,12 +2566,12 @@
     .app .scene:not(.intro) .button:is(.button--ink,.button--accent):enabled {color:#696969}
     .app .scene .care-side #careSteps li:not(.now) button {color:#999}
     @media(max-width:820px),(max-height:600px){
-      .app #stepsNav button.page-turn{font-size:16px;letter-spacing:.035em;min-width:3.1em}
+
       .app #stepsNav .step-actions{gap:10px;font-size:15px}
       .app #stepsNav .step-actions .review-back{padding:0}
     }
     @media(max-width:370px){
-      .app #stepsNav button.page-turn{font-size:15px}
+
       .app #stepsNav .step-actions {gap:6px;font-size:14px}
     }
 
@@ -2920,6 +2920,113 @@
     #app #dayMenu .mode-switch label:has(input:not(:checked)) {color:#999}
     #app #dayMenu .mode-switch {margin-block:clamp(8px,2dvh,28px)}
     @media(max-height:540px){#app #dayMenu .mode-seal{width:54px}#app #dayMenu .mode-switch{margin-block:0}}
+    #app .play-tray .pick-tool {display:flex;align-items:center;gap:14px;padding:8px 12px;border:0;font:400 var(--copy)/1.5 var(--serif);color:#777;background:none;cursor:pointer}
+#app .play-tray .pick-tool i {display:block;width:44px;height:15px;background:#858585;transform:rotate(-22deg)}
+#app .play-tray #paperTool i {width:34px;height:36px;transform:none;background:#dfdfdf;clip-path:polygon(0 0,72% 0,100% 26%,100% 100%,0 100%)}
+#app .play-tray button[aria-pressed=true] {color:#666;animation:none;background-color:#ebebeb;box-shadow:0 0 0 5px #ebebeb}
+#app .play-tray #careTool:enabled {pointer-events:auto;cursor:pointer;opacity:1}
+#app .play-tray #careTool:disabled {opacity:1;cursor:default;pointer-events:auto}
+#app .play-tray #careTool:disabled svg {display:none}
+#app .play-tray :is(.tool,.blank-supply):enabled:not([aria-pressed=true]) {cursor:pointer}
+#app:not([data-held=inkTool]) #inkStick {visibility:hidden}
+#app:not([data-held=inkTool]) .inkstone,#app:not([data-held]) .care-board.rack button {cursor:default}
+#app[data-held] .scene.is-active:not(.recalled) :is(.play-field,.play-field *) {cursor:var(--tool-pointer)!important}
+#app[data-held] .scene.is-active:not(.recalled) :is(.print-table.is-working,.print-table.is-working *,.care-board.rack:active,.care-board.rack:active *) {cursor:none!important}
+#app[data-held] .play-tray button[aria-pressed=true] {cursor:var(--tool-pointer)!important}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes gentleCue {0%,100%{opacity:1}50%{opacity:.6}}
+ #app .scene.is-active:not([inert]) .care-board:not(.rack) button:enabled:not(.out),
+ #app:not([data-held]) .scene.is-active .play-tray :is(.pick-tool,.care-tool,.tool,.blank-supply,.brush-choice):enabled {
+  animation:gentleCue 1.75s ease-in-out infinite
+ }
+}
+
+#app .care-side #careTool .tool-name::after {content:none}
+#app[data-held] .scene.is-active:not(.recalled) :is(.type-layout,.print-layout,.care-layout,.play-tray) {cursor:var(--tool-pointer)}
+#app .play-tray #careTool:disabled {background:none;box-shadow:none}
+#app .play-tray #careTool:enabled[aria-pressed=true] {animation:none;color:#666;background-color:#ebebeb}
+#app .scene .play-tray .brush-choice.is-current {animation:none;background:#ebebeb;box-shadow:0 0 0 5px #ebebeb}
+#app .scene .play-field .type-stage.expanded,
+#app .scene .play-field .print-table.expanded:not(:has(.ink-overlay.is-visible)),
+#app .scene .play-field .care-board.expanded {
+  width:min(98cqw,calc(98cqh * var(--ratio)),calc(210px * var(--cols)));
+  aspect-ratio:var(--cols)/var(--rows);height:auto
+}
+#app .scene .play-field .care-board.expanded {width:min(84cqw,calc(84cqh * var(--ratio)),calc(175px * var(--cols)))}
+#app .scene .type-stage.expanded .type-grid,
+#app .scene .print-table.expanded .print-word.impression,
+#app .scene .care-board.expanded {
+  grid-template:repeat(var(--rows),minmax(0,1fr))/repeat(var(--cols),minmax(0,1fr))
+}
+#app .scene .type-stage.expanded .type-grid {inset:6%}
+#app .scene .type-stage.expanded .type-slot :is(.placed-type,.blank-type),
+#app .scene .care-board.expanded:not(.rack) .care-cell {
+  width:89.2%;left:0;font-size:calc(65cqw / var(--cols));min-width:0;min-height:0;padding:0
+}
+#app .scene .type-stage.expanded .type-slot.is-next::before,
+#app .scene .print-table.expanded .print-word.impression .print-char {font-size:calc(64cqw / var(--cols));min-width:0;min-height:0}
+#app .scene .type-stage.expanded .setting-target.bamboo {width:calc(10.8% / var(--cols))}
+#app .scene .care-board.expanded .reed {width:calc(36% / var(--cols))}
+#app .scene .print-table.expanded .printing-area {inset:7%}
+#app .scene .print-table.expanded .print-word.impression {aspect-ratio:var(--cols)/var(--rows);gap:calc(7% / var(--rows)) calc(7% / var(--cols))}
+#app .scene .care-board.expanded.rack {display:grid;gap:0}
+#app .scene .care-board.expanded.rack .care-cell {width:85%;height:85%;font-size:calc(56cqw / var(--cols));min-height:0;min-width:0}
+#app .scene .filing .waiting {max-height:23dvh;overflow-y:auto;padding:5px}
+#app .scene .results-layout #resultsTitle.long-result {font-size:clamp(26px,min(4vw,6dvh),64px);line-height:1.48;overflow-wrap:anywhere;max-height:38dvh;overflow:auto;white-space:normal}
+#app.free .scene .play-tray .loose-types {gap:clamp(7px,1vw,14px)}
+#app.free .scene .play-tray .loose-types .loose-type {flex:none}
+
+#app.free .scene .play-tray:has(.loose-types:not([hidden])) {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+#app.free .scene .play-tray .loose-types:not([hidden]) {grid-column:2;grid-row:1}
+#app.free .scene .play-tray:has(.loose-types:not([hidden])) .type-actions {grid-column:3;grid-row:1}
+#app.free .scene .play-tray:has(.loose-types:not([hidden])) .undo-free {grid-column:1;grid-row:1}
+@media(max-width:820px) {
+ #app.free .scene .play-tray:has(.loose-types:not([hidden])) {grid-template-columns:1fr 1fr;gap:6px;padding:8px}
+ #app.free .scene .play-tray .loose-types:not([hidden]) {grid-column:1/-1}
+ #app.free .scene .play-tray:has(.loose-types:not([hidden])) .type-actions {grid-column:2;grid-row:2}
+ #app.free .scene .play-tray:has(.loose-types:not([hidden])) .undo-free {grid-row:2;justify-self:center}
+ #app.free .scene .play-tray:has(.loose-types:not([hidden])) :is(.undo-free,.demo-toggle){padding:2px;min-height:32px}
+}
+#app .scene .print-table.expanded .printing-area {inset:4% 6% 42px}
+#app .scene .print-table.expanded .print-word.impression {width:100%;height:100%;min-height:0;aspect-ratio:auto;container-type:size}
+#app .scene .print-table.expanded .print-word.impression .print-char {font-size:min(calc(64cqw / var(--cols)),calc(68cqh / var(--rows)))}
+#app .scene .print-table.expanded .print-stamp {bottom:8px;right:6%;padding:3px 6px;line-height:1.3;transform:none;rotate:0deg}
+#app.free .scene .filing .waiting {max-height:17dvh}
+#app.free .scene .filing .drawers {min-height:90px}
+#app.free .scene .filing .drawer {align-items:start}
+#app.free .scene .filing .drawer-name {margin-top:1em}
+#app.free .scene .filing .waiting .letter {width:clamp(36px,4vw,52px);font-size:clamp(24px,2.6vw,36px)}
+#app.free .scene .type-stage.expanded .type-slot .placed-type.is-low::before {font-size:clamp(10px,0.4em,16px)}
+
+    /* 待取处保留淡正字，入托后才显示反刻字模。 */
+    #app .scene .play-tray .word-rail .target-block {
+      opacity:1; padding:0; border:0; box-shadow:none;
+      background:transparent; color:#bfbfbf; -webkit-text-stroke:0;
+    }
+    #app .scene .play-tray .word-rail .target-block:not(.is-found):is(:hover,:focus-visible,.is-locating) {color:#999}
+    #app .scene .play-tray .word-rail .target-block.is-found {
+      background:var(--face); color:#858585; -webkit-text-stroke:var(--block-stroke) currentColor
+    }
+    
+    /* Keep each reading and its mirrored block together when trays overflow. */
+    #app .scene .drawers, #library .drawers {
+      grid-auto-rows:max-content;grid-template-columns:minmax(0,1fr);
+      align-content:start;overflow-y:auto;scroll-padding-block:6px
+    }
+    #app .scene .drawers .drawer,#library .drawers .drawer {
+      min-height:max-content;min-width:0;grid-auto-rows:max-content;align-items:start
+    }
+    #app .scene .drawer-letters,#library .drawer-letters {
+      min-width:0;align-content:flex-start;row-gap:14px
+    }
+    #app .scene .drawer-letters .letter,#library .drawer-letters .letter {
+      flex:none;aspect-ratio:1;height:auto;line-height:1
+    }
+    #app .scene .filing .drawers:not(:empty){min-height:clamp(108px,16dvh,148px)}
+    #app .scene .filing .drawer .drawer-name {margin-top:var(--reading,18px)}
+    #app .scene .filing .drawers {row-gap:6px;scrollbar-gutter:stable}
+    #app .scene .filing .drawers .drawer {padding-block:0}
+    #app .scene .filing .drawer-letters {padding-block:4px}
     </style>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIGZpbGw9IiM1NTU1NTUiLz4KICA8dGV4dCB4PSIzMiIgeT0iNDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZm9udC1zaXplPSIzNiI+5rS7PC90ZXh0Pgo8L3N2Zz4K"></head>
 <body>
@@ -3090,7 +3197,7 @@
           </div></div>
           <aside class="type-side"><div class="play-head"><div class="chapter" role="heading" aria-level="2"><span class="folio">03</span> <span class="chinese" lang="zh-CN">排<span>版</span></span><span class="latin" lang="en">Typesetting</span></div><p class="type-note" id="typeNote" aria-live="polite"></p></div><div class="play-tray" role="group"><button type="button" class="undo-free" id="undoFree" hidden>撤回上一枚</button>
             <div class="loose-types" id="looseTypes"></div>
-            <button type="button" class="blank-supply" id="blankSupply" hidden><span class="blank-sample"></span><span class="blank-count"></span></button>
+            <button type="button" hidden class="pick-tool" id="paperTool"><i></i>垫纸</button><button type="button" class="blank-supply" id="blankSupply" hidden><span class="blank-sample"></span><span class="blank-count"></span></button>
             <div class="tool-row">
               <button class="tool bamboo-tool" id="bigBamboo" type="button" disabled>
                 <span class="tool-sample bamboo" aria-hidden="true"><i></i><i></i></span>
@@ -3111,7 +3218,7 @@
       </section>
       <section class="scene print" data-scene="print" aria-label="印刷">
         <div class="print-layout">
-          <div class="print-copy"><div class="play-head"><div class="chapter" role="heading" aria-level="2"><span class="folio">04</span> <span class="chinese" lang="zh-CN">印<span>刷</span></span><span class="latin" lang="en">Printing</span></div><p class="scene-copy" aria-live="polite" id="printInstruction">按住墨锭，顺时针研磨三圈</p></div><div class="play-tray" role="group"><div class="brush-tools" aria-label="印刷工具">
+          <div class="print-copy"><div class="play-head"><div class="chapter" role="heading" aria-level="2"><span class="folio">04</span> <span class="chinese" lang="zh-CN">印<span>刷</span></span><span class="latin" lang="en">Printing</span></div><p class="scene-copy" aria-live="polite" id="printInstruction">按住墨锭，顺时针研磨三圈</p></div><div class="play-tray" role="group"><button type="button" id="inkTool" class="pick-tool" hidden><i></i>墨锭</button><div class="brush-tools" aria-label="印刷工具">
               <button type="button" class="brush-choice" id="chooseLower" disabled>
                 <svg viewBox="0 0 56 70" aria-hidden="true"><use href="#downShape"/></svg>下刷
               </button>
@@ -3151,7 +3258,7 @@
       <section class="scene teardown" data-scene="teardown" aria-label="归盘">
         <div class="care-layout">
           <div class="play-field"><div id="careBoard" class="care-board" aria-label="拆版与清理" data-tip="版框 · 先松开木楔，抽出竹片，再取字。"></div></div>
-          <aside class="care-side"><div class="play-head"><div class="chapter" role="heading" aria-level="2"><span class="folio">05</span> <span class="chinese" lang="zh-CN">拆<span>版</span></span><span class="latin" lang="en">Dismantling</span></div><h2 id="careTitle"></h2><p id="careNote" aria-live="polite"></p></div><div class="play-tray" role="group"><ol id="careSteps"><li><button type="button" data-care="0">拆版</button></li><li><button type="button" data-care="3">刷洗</button></li><li><button type="button" data-care="4">擦干</button></li><li><button type="button" data-care="5">阴干</button></li><li><button type="button" data-care="6">归格</button></li></ol><div class="care-tool" id="careTool" role="status"></div>
+          <aside class="care-side"><div class="play-head"><div class="chapter" role="heading" aria-level="2"><span class="folio">05</span> <span class="chinese" lang="zh-CN">拆<span>版</span></span><span class="latin" lang="en">Dismantling</span></div><h2 id="careTitle"></h2><p id="careNote" aria-live="polite"></p></div><div class="play-tray" role="group"><ol id="careSteps"><li><button type="button" data-care="0">拆版</button></li><li><button type="button" data-care="3">刷洗</button></li><li><button type="button" data-care="4">擦干</button></li><li><button type="button" data-care="5">阴干</button></li><li><button type="button" data-care="6">归格</button></li></ol><button type="button" class="care-tool" id="careTool" disabled></button>
             
             <div class="care-meter"><i></i></div>
             <button class="button button--ink" id="careNext" hidden></button></div></aside>
@@ -3200,13 +3307,13 @@
       </section>
     </main>
     <nav id="stepsNav" aria-label="工序导航">
-      <button id="stepBack" type="button" class="page-turn" aria-label="上一步">上一步</button>
+      <button id="stepBack" type="button" class="page-arrow" aria-label="上一步"></button>
       <div class="step-actions">
         <span id="reviewName" hidden></span>
         <button id="replayStep" class="review-back" type="button" hidden>重玩这步</button>
         <button id="backToWork" class="review-back" type="button" hidden>返回进度</button>
       </div>
-      <button id="stepNext" type="button" class="page-turn" aria-label="下一步">下一步</button>
+      <button id="stepNext" type="button" class="page-arrow" aria-label="下一步"></button>
     </nav>
   </div>
   <dialog id="library" aria-labelledby="libraryName">
@@ -3279,7 +3386,21 @@
 
 
 
-      const targetSlotsByCount=Array.from({length:10},(_,i)=>[0,3,6,1,4,7,2,5,8].slice(0,i));
+      // Keep the same physical cell order across typesetting, printing and dismantling.
+      function frameFor(count) {
+        const long=Math.max(3,Math.min(Math.ceil(count/3),Math.ceil(Math.sqrt(count*1.45))));
+        const short=Math.max(3,Math.ceil(count/long));
+        const [cols,rows]=innerWidth<innerHeight?[short,long]:[long,short];
+        const order=Array.from({length:count},(_,i)=>i%rows*cols+Math.floor(i/rows));
+        return {cols,rows,order,seams:Array.from({length:cols-1},(_,i)=>i+1)};
+      }
+      let formeSpec=frameFor(0);
+      function sizeFrame(el){
+        el.classList.toggle("expanded",formeSpec.order.length>9);
+        el.style.setProperty("--cols",formeSpec.cols);
+        el.style.setProperty("--rows",formeSpec.rows);
+        el.style.setProperty("--ratio",formeSpec.cols/formeSpec.rows);
+      }
 
 
 
@@ -3399,6 +3520,7 @@
         toastTimer = setTimeout(() => dom.toast.classList.remove("is-visible"), 2600);
       }
       function setPhase(name) {
+        hold(null);
         hideToolTip();
         if(name!=="teardown")cancelAnimationFrame(care?.frame);
         if(library.open && state.phase!==name) library.close();
@@ -4203,8 +4325,7 @@
         const known=new Set(collection.flatMap(box=>box.chars));
         const missing=[...new Set(chars.filter(c=>!known.has(c)))];
         let error="";
-        if(chars.length>9)error=englishMode?"The frame holds up to nine pieces.":"版框最多放九枚字模";
-        else if(missing.length)error=(englishMode?"Not in your library · ":"字库中还没有「")+missing.join("、")+(englishMode?"":"」");
+        if(missing.length)error=(englishMode?"Not in your library · ":"字库中还没有「")+missing.join("、")+(englishMode?"":"」");
         input.setAttribute("aria-invalid",String(!!error));
         return {chars,error};
       }
@@ -4232,8 +4353,8 @@
         makeSelectable(boxes,char=>{
           const chars=[...studioInput.value.replace(/\s/g,"")];
           if(chars.includes(char))chars.splice(chars.lastIndexOf(char),1);
-          else if(chars.length<9)chars.push(char);
-          else return toast("版框最多放九枚字模");
+          else chars.push(char);
+
           studioInput.value=chars.join("");
           updatePicks();
         });
@@ -4244,9 +4365,9 @@
         picks=error?[]:chars;
         savedSelection=studioInput.value;
         for(const el of $$("#pickBoxes .letter"))el.setAttribute("aria-pressed",String(chars.includes(el.dataset.char)));
-        $("#studioNote").textContent=error || "输入正字或点击字模，最多九枚，可重复用字。";
+        $("#studioNote").textContent=error || "输入正字或点选字模，版框随字数扩展。";
         $("#startStudio").disabled=!picks.length;
-        $("#startStudio").textContent=picks.length?"开始排字　"+picks.length+" / 9":"开始排字";
+        $("#startStudio").textContent=picks.length?"开始排字　"+picks.length:"开始排字";
       }
       studioInput.addEventListener("input",e=>{if(!e.isComposing)updatePicks()});
       studioInput.addEventListener("compositionend",updatePicks);
@@ -4268,7 +4389,7 @@
         take.textContent=!chars.length || inOrder?"取字":canOpenStudio()?"自由排字":"暂存字模";
         $("#takeMatched").hidden=!matches.length || chars.length>0;
         $("#libraryNote").textContent=error || (inOrder?"取出所选字模，继续本单。":
-          chars.length && !canOpenStudio()?"先选好字模，回到选择页后可在自由排字中使用。":"输入正字或点击字模，最多九枚，可重复用字。");
+          chars.length && !canOpenStudio()?"先选好字模，回到选择页后可在自由排字中使用。":"输入正字或点选字模，版框随字数扩展。");
         return {chars,error,inOrder};
       }
       function canOpenStudio(){
@@ -4692,7 +4813,7 @@
           });
           block.className = "target-block";
           block.dataset.char = char;
-          block.innerHTML = `<span>${char}</span>`;
+          block.append(part("span","",char));
           block.setAttribute("aria-label", `需要找到 ${char}`);
           return block;
         }));
@@ -4706,6 +4827,7 @@
         $$(".target-block", dom.wordRail).forEach(block => {
           block.classList.toggle("is-found", state.found.some(item => item.char === block.dataset.char));
           const pending=remaining.includes(block.dataset.char);
+          block.firstElementChild.classList.toggle("wood-face",!pending);
           block.setAttribute("aria-label",(englishMode?(pending?"Locate ":"Return "):(pending?"定位待取字":"撤回"))+block.dataset.char);
         });
         $$(".hunt-tile.is-target", dom.wheelRotor).forEach(tile => {
@@ -4744,7 +4866,7 @@
         if (!rail) return;
         const to = rail.getBoundingClientRect();
         const clone = document.createElement("div");
-        clone.textContent = char;
+        clone.append(part("span","wood-face",char));
         Object.assign(clone.style, {
           position: "fixed",
           zIndex: "96",
@@ -4754,8 +4876,8 @@
           height: `${from.height}px`,
           display: "grid",
           placeItems: "center",
-          color: "#f7f7f7",
-          background: "#525252",
+          color: "#858585",
+          background: "var(--face)",
           fontFamily: "var(--serif)",
           fontSize: `${Math.max(18, from.width * .52)}px`,
           pointerEvents: "none"
@@ -4763,7 +4885,7 @@
         document.body.append(clone);
         clone.animate([
           { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
-          { transform: `translate(${to.left - from.left+(to.width-from.width)/2}px,${to.top - from.top+(to.height-from.height)/2}px) rotate(12deg) scale(${to.width / from.width})`, opacity: .2 }
+          { transform: `translate(${to.left - from.left+(to.width-from.width)/2}px,${to.top - from.top+(to.height-from.height)/2}px) rotate(0deg) scale(${to.width / from.width})`, opacity: .2 }
         ], { duration: 470, easing: "cubic-bezier(.18,.88,.24,1)" }).onfinish = () => clone.remove();
       }
       function pickTile(tile) {
@@ -4876,7 +4998,9 @@
       // 版面从左列起排，印文从右列读起。
       let typeDrag = null;
 
-      function prepareTypeset() {
+      let trayPage=0;
+      function prepareTypeset(savedFrame) {
+        trayPage=0;
         clearTimeout(state.resultsTimer);
         setPhase("typeset");
         state.placedOrder = [];
@@ -4886,12 +5010,17 @@
         hand = null;
         clearSettingDrag();
         dom.typeStage.classList.remove("is-spaced","is-fixed");
-        $$(".setting-target",dom.typeGrid).forEach(el=>el.remove());
-
-        dom.typeGrid.querySelectorAll(".type-slot").forEach(slot => {
-          slot.replaceChildren();
-          slot.className="type-slot";
-        });
+        formeSpec=savedFrame||frameFor(targets().length);
+        sizeFrame(dom.typeStage);
+        sizeFrame(dom.printTable);
+        sizeFrame(board);
+        const cells=document.createDocumentFragment();
+        for(let i=0;i<formeSpec.cols*formeSpec.rows;i++){
+          const cell=part("div","type-slot");
+          cell.dataset.no=i+1;
+          cells.append(cell);
+        }
+        dom.typeGrid.replaceChildren(cells);
         renderLooseTypes();
         updateTypeUI();
       }
@@ -4908,6 +5037,16 @@
           bindPlacementKeys(chip);
           return chip;
         }));
+        if(state.freeWord && targets().length>5){
+          const more=part("button","cycle-types","换一组");
+          more.type="button";
+          more.addEventListener("click",()=>{
+            if(preview || reviewIndex>=0 || typeDrag || settingDrag)return;
+            trayPage++;
+            updateTypeUI();
+          });
+          dom.looseTypes.append(more);
+        }
       }
       const supply=$("#blankSupply");
       supply.addEventListener("pointerdown",startTypeDrag);
@@ -4924,9 +5063,9 @@
           if(e.key==="Escape")return clear();
           if(e.key.startsWith("Arrow")){
             e.preventDefault();
-            const i=slots.indexOf(cell),x=Math.max(0,i)%3,y=Math.floor(Math.max(0,i)/3);
+            const i=slots.indexOf(cell),x=Math.max(0,i)%formeSpec.cols,y=Math.floor(Math.max(0,i)/formeSpec.cols);
             clear();
-            cell=slots[i<0?0:3*clamp(y+(e.key==="ArrowDown")-(e.key==="ArrowUp"),0,2)+clamp(x+(e.key==="ArrowRight")-(e.key==="ArrowLeft"),0,2)];
+            cell=slots[i<0?0:formeSpec.cols*clamp(y+(e.key==="ArrowDown")-(e.key==="ArrowUp"),0,formeSpec.rows-1)+clamp(x+(e.key==="ArrowRight")-(e.key==="ArrowLeft"),0,formeSpec.cols-1)];
             cell.classList.add("key-cell");
             dom.live.textContent=String(slots.indexOf(cell)+1);
           }else if(e.key==="Enter"||e.key===" "){
@@ -4955,9 +5094,9 @@
       // 同一列相连的空位共用一根填空木条。
       function blankRuns(grid){
         const empty=new Set(emptySlots(grid)),slots=$$(".type-slot",grid),runs=[];
-        for(let col=0;col<3;col++){
+        for(let col=0;col<formeSpec.cols;col++){
           let run=null;
-          for(let i=col;i<slots.length;i+=3){
+          for(let i=col;i<slots.length;i+=formeSpec.cols){
             if(!empty.has(slots[i])){run=null;continue;}
             if(!run)runs.push(run=[]);
             run.push(slots[i]);
@@ -4986,6 +5125,7 @@
       function startTypeDrag(event) {
         if (state.phase !== "typeset" || event.button !== 0 || !event.isPrimary || typeDrag) return;
         const chip = event.currentTarget;
+        if(chip===supply && held!==chip)return;
         hideToolTip();
         if (chip.disabled || reviewIndex>=0 || preview || settingDrag || hand) return;
         dom.toast.classList.remove("is-visible");
@@ -5010,7 +5150,7 @@
         const hit=slotAt(event);
         const run=drag.chip===supply?blankRuns(dom.typeGrid)[0]:null;
         for(const slot of $$(".type-slot",dom.typeGrid)){
-          const ok=run ? run.includes(hit)&&slot===run[0] : hit===slot && slot.classList.contains("is-next") && slot.dataset.guide===drag.chip.dataset.char;
+          const ok=run ? run.includes(hit)&&slot===run[0] : hit===slot && (state.freeWord ? slot.classList.contains("free-open") : slot.classList.contains("is-next") && slot.dataset.guide===drag.chip.dataset.char);
           slot.classList.toggle("is-hover",!!ok);
         }
       }
@@ -5025,15 +5165,20 @@
         if (event.type === "pointerup") dropType(chip,event,!moved && Math.hypot(event.clientX-x,event.clientY-y)<=10);
       }
       function dropType(chip,event,tap){
-        if(tap) return toast(chip===supply?"拖动填空木块到虚线处":"按住字模，拖入版框");
+        if(tap) return;
         tryPosition(chip,slotAt(event));
       }
       function tryPosition(chip,slot){
         if(chip.disabled || state.phase!=="typeset" || !state.bigBambooDone || preview || reviewIndex>=0 || !checkClock())return;
         if(chip===supply){
+          if(!need(supply))return;
           const run=blankRuns(dom.typeGrid)[0];
           if(!run || !run.includes(slot))return wrongDrop(chip,"位置错误，请放入虚线空位");
           return putBlank(slot);
+        }
+        if(state.freeWord){
+          if(!slot || !emptySlots(dom.typeGrid).includes(slot))return wrongDrop(chip,"请拖到空格中");
+          return placeType(chip.dataset.char,chip,slot);
         }
         const next=$(".type-slot.is-next",dom.typeGrid);
         if(!next)return;
@@ -5074,14 +5219,22 @@
         const next = targets()[i];
         if(!state.bigBambooDone) makeTargets(dom.typeGrid,"bamboo");
         $$(".type-slot", dom.typeGrid).forEach((slot, j) => {
-          const current = state.bigBambooDone && j === targetSlotsByCount[total][i];
+          const current = !state.freeWord && state.bigBambooDone && j === formeSpec.order[i];
           slot.classList.toggle("is-next", current);
           slot.dataset.guide = current ? next : "";
-          slot.classList.remove("free-open");
+          slot.classList.toggle("free-open",!!state.freeWord && state.bigBambooDone && i<total && !$(".placed-type",slot));
         });
+        let visibleChips=0;
+        const more=$(".cycle-types",dom.looseTypes);
+        if(more){
+          more.hidden=total-i<=5;
+          trayPage=more.hidden ? 0 : trayPage%Math.ceil((total-i)/4);
+        }
         $$(".loose-type",dom.looseTypes).forEach(chip=>{
           chip.disabled=!state.bigBambooDone || chip.classList.contains("is-placed");
-          chip.classList.toggle("is-next",!chip.disabled && chip.dataset.char===next);
+          chip.hidden=total>5 && (chip.disabled || (more && !more.hidden
+            ? Math.floor(visibleChips++/4)!==trayPage : ++visibleChips>5));
+          chip.classList.toggle("is-next",!state.freeWord && !chip.disabled && !chip.hidden && chip.dataset.char===next);
         });
         const spaces=emptySlots(dom.typeGrid);
         const crooked=$$(".placed-type.is-crooked",dom.typeGrid);
@@ -5121,13 +5274,20 @@
         syncSamples(dom.lockWood,straight ? openWood : 2);
         dom.toPrint.disabled = !state.fixed;
         if (!state.bigBambooDone) dom.typeNote.textContent = openBamboo===2 ? "将竹片拖入竖向虚线处" : "拖入另一根竹片";
-        else if(next) dom.typeNote.textContent="拖「"+next+"」入虚线格";
+        else if(next) dom.typeNote.textContent=state.freeWord?"任选字模，拖入任意空格":"拖「"+next+"」入虚线格";
         else if(squaring) dom.typeNote.textContent="点按或滑过歪斜的字模，逐枚扶正";
         else if (filling) dom.typeNote.textContent="拖动填空木块到虚线处";
         else if (!straight) dom.typeNote.textContent = "点按偏低的字模，垫纸调平";
         else if(!state.fixed) dom.typeNote.textContent=openWood===2?"拖动木楔，锁紧框边":"拖入另一枚木楔";
         else dom.typeNote.textContent = "核对字序后，去印刷";
         const key=!state.bigBambooDone?"strips":next?"place":squaring?"square":filling?"fill":!straight?"level":"lock";
+        paperTool.hidden=key!=="level";
+        const currentTool=({strips:dom.bigBamboo,fill:supply,level:paperTool,lock:state.fixed?null:dom.lockWood})[key];
+        if(held!==currentTool)hold(null);
+        if(currentTool) {
+          const prompts={strips:["先选竹片","点选竖向虚线放入竹片"],fill:["先选填空木块","点选虚线空位"],level:["先选垫纸","点按偏低的字模"],lock:["先选木楔","点选框边虚线放入木楔"]};
+          dom.typeNote.textContent=prompts[key][held?1:0];
+        }
         remember(key,{strips:"竹片分行",place:"字模入框",square:"扶正字模",fill:"填空",level:"垫纸调平",lock:"木楔固定"}[key]);
       }
       bindTypeActionLater();
@@ -5146,6 +5306,7 @@
           for(const chip of $$(".loose-type",dom.looseTypes)) if(chip.dataset.index===last) {
             chip.disabled=false;
             chip.classList.remove("is-placed");
+            trayPage=Math.floor($$(".loose-type:not(.is-placed)",dom.looseTypes).indexOf(chip)/4);
           }
           updateTypeUI();
         });
@@ -5157,10 +5318,10 @@
       function makeTargets(grid,kind){
         if($(".setting-target."+kind,grid))return;
         // 以右侧和下方两处松隙示范锁版。
-        for(const pos of kind==="bamboo"?[1,2]:["right","bottom"]){
+        for(const pos of kind==="bamboo"?formeSpec.seams:["right","bottom"]){
           const guide=part("span","setting-target "+kind);
           guide.setAttribute("aria-hidden","true");
-          if(kind==="bamboo")guide.style.left=100*pos/3+"%";
+          if(kind==="bamboo")guide.style.left=100*pos/formeSpec.cols+"%";
           else guide.dataset.edge=pos;
           grid.append(guide);
         }
@@ -5184,7 +5345,7 @@
         return left;
       }
       function placeStrip(tool,target) {
-        if (state.phase!=="typeset" || tool.disabled || preview || !target || !checkClock()) return;
+        if (state.phase!=="typeset" || reviewIndex>=0 || tool.disabled || held!==tool || preview || !target || !checkClock()) return;
         const bamboo = tool===dom.bigBamboo;
         if (!emptyTargets(dom.typeGrid,bamboo?"bamboo":"wood").includes(target)) return;
         const left=fillTarget(dom.typeGrid,target);
@@ -5202,7 +5363,7 @@
       function nearestStrip(event,kind) {
         let best=null, distance=Infinity;
         const size=dom.typeGrid.clientWidth;
-        const reach=Math.max(event.pointerType==="touch" ? 29 : 21, size*.071);
+        const reach=Math.min(size*.47/formeSpec.cols,Math.max(event.pointerType==="touch" ? 29 : 21, size*.071));
         for(const target of emptyTargets(dom.typeGrid,kind)){
           const r=target.getBoundingClientRect();
           const dx=Math.max(0,r.left-event.clientX,event.clientX-r.right);
@@ -5231,7 +5392,7 @@
       for (const tool of [dom.bigBamboo,dom.lockWood]) {
         const kind=tool===dom.bigBamboo ? "bamboo" : "wood";
         tool.addEventListener("pointerdown",event=>{
-          if (state.phase!=="typeset" || preview || tool.disabled || settingDrag || event.button!==0 || !event.isPrimary) return;
+          if (held!==tool || state.phase!=="typeset" || preview || tool.disabled || settingDrag || event.button!==0 || !event.isPrimary) return;
           dom.toast.classList.remove("is-visible"); const guide=emptyTargets(dom.typeGrid,kind)[0];
           if (!guide) return;
           clearSettingDrag();
@@ -5253,10 +5414,10 @@
           clearSettingDrag();
           if (drop) placeStrip(tool,drop);
           else if (type==="pointerup" && moved) wrongDrop(tool,"位置错误，请对准虚线");
-          else if (type==="pointerup") toast(kind==="bamboo" ? "按住竹片，拖到竖向虚线处" : "按住木楔，拖到框边的虚线处");
+
         });
         tool.addEventListener("keydown",event=>{
-          if (tool.disabled || preview || settingDrag) return;
+          if (tool.disabled || preview || settingDrag || held!==tool) return;
           const places=emptyTargets(dom.typeGrid,kind).sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left);
           const index=places.findIndex(t=>t.classList.contains("is-near"));
           if (event.key.startsWith("Arrow") && places.length) {
@@ -5284,7 +5445,7 @@
           updateTypeUI();
           return;
         }
-        if(!block.classList.contains("is-low"))return;
+        if(!block.classList.contains("is-low") || (!rebuilding && !need(paperTool)))return;
         block.disabled = true;
         block.classList.remove("is-low");
         block.classList.add("is-aligned");
@@ -5389,12 +5550,14 @@
         layout.classList.add("is-demonstrating");
         stage.className="type-stage";
         const blanks=$(".blank-supply",layout), tray=$(".loose-types",layout);
+        tray.querySelector(".cycle-types")?.remove();
         blanks.hidden=true; blanks.inert=true; tray.hidden=false;
         grid.replaceChildren(...slots);
         for(const slot of slots) { slot.replaceChildren();slot.className="type-slot"; }
-        for(const chip of chips) {chip.className="loose-type";chip.disabled=false;}
+        for(const [i,chip] of chips.entries()) {chip.className="loose-type";chip.disabled=false;chip.hidden=i>=5;}
+        $(".pick-tool",layout).hidden=true;
         for(const tool of tools) {tool.disabled=true;tool.classList.remove("is-dragging");}
-        syncSamples(tools[0],2);
+        syncSamples(tools[0],formeSpec.seams.length);
         syncSamples(tools[1],2);
         $(".type-actions .button",layout).disabled=true;
         for(const el of [stage,$(".tool-row",layout),$(".loose-types",layout)]) el.inert=true;
@@ -5433,19 +5596,20 @@
         }
         try {
           tray.hidden=true;
-          note.textContent="把两根竹片拖入竖缝";
+          note.textContent="把竹片逐根放入竖缝";
           await showStrips("bamboo",tools[0]);
           tray.hidden=false;
-          note.textContent="从左列开始，自上而下排字";
+          note.textContent=state.freeWord?"任选字模，拖入任意空格":"从左列开始，自上而下排字";
           await wait(450);
           for(const [i,chip] of chips.entries()) {
-            const slot=slots[targetSlotsByCount[chips.length][i]];
-            if(i===3) note.textContent="左列排满，向右接排";
+            const slot=slots[formeSpec.order[i]];
+            if(!state.freeWord && i===formeSpec.rows) note.textContent="左列排满，向右接排";
             slot.classList.add("is-next");
             slot.dataset.guide=chip.textContent;
             await showMove(chip,slot,"demo-type");
             slot.classList.remove("is-next");
             chip.classList.add("is-placed");
+            if(chips.length>5){chip.hidden=true;if(chips[i+5])chips[i+5].hidden=false;}
             const block=document.createElement("span");
             block.className="placed-type";
             tiltType(block,i);
@@ -5456,7 +5620,7 @@
           tray.hidden=true;
           note.textContent="点按或滑过歪斜的字模，逐枚扶正";
           await wait(450);
-          for(const idx of targetSlotsByCount[chips.length]){
+          for(const idx of formeSpec.order){
             squareType($(".placed-type",slots[idx]));
             await wait(270);
           }
@@ -5522,6 +5686,76 @@
       let inkDelay=0;
       let inkLastAngle = 0;
       let inkTurns = 0;
+// One tool stays in hand until the task changes.
+      let held=null;
+      const paperTool=$("#paperTool"), inkTool=$("#inkTool");
+      function hold(button){
+        if(held===button)return;
+        hideToolTip();
+        if(held)held.setAttribute("aria-pressed","false");
+        held=button;
+        delete dom.app.dataset.held;
+        dom.app.style.removeProperty("--tool-pointer");
+        if(!button)return;
+        button.setAttribute("aria-pressed","true");
+        dom.app.dataset.held=button.id;
+        const shape={
+          bigBamboo:'<rect x="13" y="1" width="6" height="30"/>',
+          lockWood:'<path d="M2 12H30L25 20H2Z"/>',
+          blankSupply:'<rect x="6" y="6" width="20" height="20"/>',
+          paperTool:'<path d="M5 6H23L28 11V27H5Z" fill="#ddd"/><path d="M22 6V12H28" fill="none" stroke="#888"/>',
+          inkTool:'<path d="M3 18L25 6L30 14L8 26Z"/>'
+        }[button.id];
+        const use=button.querySelector("use");
+        const svg=use?$(use.getAttribute("href")):button.querySelector("svg");
+        const art=shape||'<svg width="32" height="32" viewBox="'+svg.getAttribute("viewBox")+'">'+svg.innerHTML+'</svg>';
+        const image='<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" color="#666" fill="#777" stroke="white" stroke-width="1">'+art+'</svg>';
+        dom.app.style.setProperty("--tool-pointer",'url("data:image/svg+xml,'+encodeURIComponent(image)+'") 16 16, crosshair');
+      }
+      function need(button){
+        if(held===button)return true;
+        if(!reduced.matches)button.animate([{opacity:.35},{opacity:1},{opacity:.35},{opacity:1}],{duration:620});
+        return false;
+      }
+      function chooseSetting(button) {
+        if(state.phase!=="typeset" || preview || reviewIndex>=0 || button.disabled || button.hidden || !checkClock())return;
+        hold(button); updateTypeUI();
+      }
+      for(const button of [dom.bigBamboo,dom.lockWood,supply,paperTool]){
+        bindTypeAction(button,()=>{if(held!==button)chooseSetting(button)});
+      }
+      dom.typeStage.addEventListener("pointerdown",e=>{
+        if(state.phase!=="typeset" || preview || reviewIndex>=0 || !e.isPrimary || e.button!==0 || settingDrag || typeDrag || hand)return;
+        const tool=!dom.bigBamboo.disabled?dom.bigBamboo:!dom.lockWood.disabled?dom.lockWood:!supply.hidden?supply:null;
+        if(!tool || !need(tool))return;
+        e.preventDefault();
+        if(tool===supply)return tryPosition(tool,slotAt(e));
+        const target=nearestStrip(e,tool===dom.bigBamboo?"bamboo":"wood");
+        if(target)placeStrip(tool,target);
+        else wrongDrop(tool,"位置错误，请对准虚线");
+      });
+      bindTypeAction(inkTool,()=>{
+        if(state.phase!=="print" || reviewIndex>=0 || inkTool.hidden || !checkClock())return;
+        hold(inkTool);
+        dom.printInstruction.textContent="按住墨锭，顺时针研磨三圈";
+      });
+      function waitForBrush(rub){
+        hold(null);
+        state.printMode=rub?"inked":"ready";
+        state.printActive=false;
+        dom.printMainButton.disabled=true;
+        dom.printTable.classList.toggle("is-cover",rub);
+        useBrush(null);
+        dom.printInstruction.textContent=rub?"先选上刷":"先选下刷";
+        updatePrintMeter(0,rub?"刷印":"着墨");
+      }
+      function chooseCare(){
+        if(!care||state.phase!=="teardown"||reviewIndex>=0||![3,4].includes(care.step)||!checkClock())return;
+        hold(careTool);
+        refreshCare();
+      }
+
+
       const lowerTool=$("#chooseLower"),upperTool=$("#chooseUpper");
       function useBrush(kind) {
         if (kind) dom.printTable.dataset.tool=kind;
@@ -5546,7 +5780,10 @@
         const entries=$$(".type-slot",dom.typeGrid).map(slot=>$(".placed-type",slot)?.dataset.char||"");
         dom.printWord.classList.add("impression");
         dom.printWord.replaceChildren(...entries.map(c=>part("span",c?"print-char":"print-gap",c)));
-        if(state.freeWord)state.freeWord=targetSlotsByCount[9].map(i=>entries[i]).join("");
+        if(state.freeWord){
+          const {rows,cols}=formeSpec;
+          state.printedWord=entries.map((_,i)=>entries[(i%rows)*cols+Math.floor(i/rows)]).join("");
+        }
       }
       function preparePrint() {
         setPhase("print");
@@ -5570,6 +5807,8 @@
         renderPrintWord();
         updatePrintMeter(0, "研磨进度");
         openInkOverlay();
+        inkTool.hidden=false;
+        dom.printInstruction.textContent="先选墨锭";
         remember("ink","研墨");
       }
       function updatePrintMeter(value, label) {
@@ -5606,7 +5845,8 @@
         if (state.phase !== "print" || reviewIndex>=0) return;
         dom.inkOverlay.classList.remove("is-visible");
         dom.inkOverlay.setAttribute("aria-hidden", "true");
-        startBrush();
+        inkTool.hidden=true;
+        waitForBrush(false);
         remember("brush","下刷上墨");
       }
       function inkAngleAt(event) {
@@ -5614,6 +5854,7 @@
         return Math.atan2(event.clientY - (rect.top + rect.height / 2), event.clientX - (rect.left + rect.width / 2));
       }
       dom.inkstone.addEventListener("pointerdown", event => {
+        if(reviewIndex>=0 || state.phase!=="print" || !need(inkTool))return;
         if (event.button !== 0 || !dom.inkOverlay.classList.contains("is-visible")) return;
         event.preventDefault();
         inkDrag = true;
@@ -5653,7 +5894,7 @@
         const faces=$$(".print-char",dom.printWord);
         if(!faces.length)return 0;
         const dx=to.x-from.x,dy=to.y-from.y;
-        const steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/(to.rect.width*.035)));
+        const steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/(to.rect.width*Math.min(.035,.25/formeSpec.cols))));
         const move=Math.hypot(dx,dy)/steps;
         const boxes=faces.map(face=>face.getBoundingClientRect());
         let covered=0;
@@ -5680,6 +5921,7 @@
         };
       }
       dom.printTable.addEventListener("pointerdown", event => {
+        if(reviewIndex>=0 || !["brush","rub"].includes(state.printMode) || held!==(state.printMode==="rub"?upperTool:lowerTool))return;
         if (!event.isPrimary || state.phase !== "print" || !["brush", "rub"].includes(state.printMode) || event.button !== 0) return;
         event.preventDefault();
         state.printActive = true;
@@ -5702,7 +5944,7 @@
           if (state.brushProgress >= 100) {
             state.printActive = false;
             dom.printTable.classList.remove("is-working");
-            coverPaper();
+            waitForBrush(true);
             remember("rub","覆纸印刷");
             tone(230, .08, .014);
           }
@@ -5728,6 +5970,7 @@
       dom.printTable.addEventListener("pointercancel", endPrintStroke);
       function startBrush() {
         state.printMode = "brush";
+        hold(lowerTool);
         useBrush("lower");
         state.brushProgress = 0;
         dom.printTable.classList.remove("is-cover", "is-revealed");
@@ -5740,6 +5983,7 @@
       function coverPaper() {
         for(const face of $$(".print-char",dom.printWord))face.dataset.coverage=0;
         state.printMode = "rub";
+        hold(upperTool);
         useBrush("upper");
         state.rubProgress = 0;
         state.lastRubDirection = 0;
@@ -5754,6 +5998,7 @@
       function revealPrint() {
         if (state.printMode === "revealed") return;
         state.printMode = "revealed";
+        hold(null);
         useBrush(null);
         state.printActive = false;
         dom.printTable.classList.remove("is-working");
@@ -5769,10 +6014,7 @@
       }
       dom.printMainButton.addEventListener("click", () => {
         if (state.phase!=="print" || reviewIndex>=0 || dom.inkOverlay.classList.contains("is-visible")) return;
-        if (state.printMode === "ready" && state.inkAmount >= 95) startBrush();
-        else if (state.printMode === "inked") coverPaper();
-        else if (state.printMode === "revealed") prepareTeardown();
-        else openInkOverlay();
+        if (state.printMode === "revealed") prepareTeardown();
       });
       const board=$("#careBoard"), careTool=$("#careTool"), careNext=$("#careNext");
       let care=null, washDrag=null;
@@ -5786,9 +6028,9 @@
         '<path d="M6 14h77v47H6z"/><path stroke="white" stroke-width="2" d="M32 14v47m25-47v47M6 37h77"/>'
       ];
       const careInfo=[
-        ["抽出木楔","点一下框边的木楔，或向外拖出。","木楔 · 拆版时先松开框边的木楔。"],
-        ["抽出竹片","点一下竖向竹片，或向上拖出。","竹片 · 分隔字列，抽出后便可取字。"],
-        ["逐块取字","点字模，逐块取下。","字模 · 凸起的字面残留着墨迹。"],
+        ["抽出木楔","点按或向外拖出","木楔 · 拆版时先松开框边的木楔。"],
+        ["抽出竹片","点按或向上拖出","竹片 · 分隔字列，抽出后便可取字。"],
+        ["逐块取字","逐枚点取","字模 · 凸起的字面残留着墨迹。"],
         ["清水刷洗","点按或滑过字面，刷去残墨。","软毛刷 · 轻刷残墨，防止下次印刷糊版。"],
         ["干布吸水","点按或滑过字面，吸干水分。","干布 · 吸去表面水分，再放到通风处。"],
         ["通风阴干","正在通风阴干，干透后再归盘。","晾架 · 通风阴干，干透后再归盘。"],
@@ -5806,7 +6048,7 @@
         board.replaceChildren();
         for(const [index,char] of entries.entries()) {
           const cell=part(char?"button":"span",char?"care-cell taking":"care-cell spacer",char);
-          if(!char && index>=3 && !entries[index-3])cell.classList.add("continued");
+          if(!char && index>=formeSpec.cols && !entries[index-formeSpec.cols])cell.classList.add("continued");
           if(char) {
             cell.dataset.char=char;
             cell.dataset.tip="字模 · 取下后用清水轻刷字面。";
@@ -5821,16 +6063,18 @@
           wedge.dataset.tip=careInfo[0][2];
           board.append(wedge);
         }
-        for(const n of [1,2]) {
+        for(const n of formeSpec.seams) {
           const strip=part("button","extract reed");
-          strip.style.left=(100*n/3)+"%";
+          strip.style.left=(100*n/formeSpec.cols)+"%";
           strip.setAttribute("aria-label","抽出第"+n+"根竹片");
           strip.dataset.tip=careInfo[1][2];
           board.append(strip);
         }
         refreshCare();
       }
+      bindTypeAction(careTool,chooseCare);
       function setCare(step) {
+        hold(null);
         care.step=step;
         cancelAnimationFrame(care.frame);hideToolTip();
         dom.toast.classList.remove("is-visible");
@@ -5855,7 +6099,7 @@
       function refreshCare() {
         if(!care || state.phase!=="teardown" || reviewIndex>=0) return;
         const step=care.step;
-        const total=step===0?care.gaps.length:step===1?2:targets().length;
+        const total=step===0?care.gaps.length:step===1?formeSpec.seams.length:targets().length;
         const [title,note,tip]=careInfo[step];
         board.dataset.step=step;
         board.classList.toggle("rack",step>=3);
@@ -5865,10 +6109,12 @@
           b.parentNode.classList.toggle("now",step<3?n===0:n===step);
           b.title=workText(careInfo[n][0]);
         }
-        board.classList.add("using-tool");
+        board.classList.toggle("using-tool",step<3 || held===careTool);
         $("#careTitle").textContent=title;
-        const tools=["木楔","竹片","字模夹","软毛刷","干布","晾架","字盘"];
-        $("#careNote").textContent=note;
+        const tools=["木楔","竹片","字模","软毛刷","干布","晾架","字盘"];
+        const manual=step===3 || step===4;
+        careTool.disabled=!manual;
+        $("#careNote").textContent=manual?(held===careTool?"点按或滑过字面":step===3?"先选软毛刷":"先选干布"):step===5?"干透后再归盘":note;
         careTool.hidden=step===6;
         careTool.innerHTML='<svg viewBox="0 0 90 74" aria-hidden="true" fill="currentColor">'+careIcons[step]+'</svg>';
         careTool.append(part("span","tool-name",tools[step]),part("span","tool-count",step<5?care.done.size+" / "+total:step===5?"阴干中":""));
@@ -5904,12 +6150,12 @@
       function applyCare(el) {
         if(!care || !el || el.disabled || !board.contains(el) || state.phase!=="teardown" || reviewIndex>=0 || !checkClock()) return;
         const step=care.step;
-        if(step>=5 || care.done.has(el)) return;
+        if(step>=5 || care.done.has(el) || (step>=3 && !need(careTool))) return;
         hideToolTip();
         care.done.add(el);
         if(step<3) el.classList.add("out");
         tone(175+care.done.size*34,.06,.014,"triangle");
-        const count=step===0?care.gaps.length:step===1?2:targets().length;
+        const count=step===0?care.gaps.length:step===1?formeSpec.seams.length:targets().length;
         if(care.done.size===count) setCare(step+1);
         else refreshCare();
       }
@@ -5923,6 +6169,7 @@
         if(!care || !e.isPrimary || e.button!==0 || washDrag || state.phase!=="teardown" || reviewIndex>=0 || care.step>=5) return;
         const el=e.target.closest("button");
         if(care.step<3 && (!el || el.disabled)) return;
+        if(care.step>=3 && !need(careTool))return;
         e.preventDefault();
         board.setPointerCapture(e.pointerId);
         washDrag={id:e.pointerId,el:el||board,step:care.step,x:e.clientX,y:e.clientY};
@@ -6151,7 +6398,7 @@
         makeSelectable($("#savedDrawers"),char=>{
           const chars=[...libraryInput.value.replace(/\s/g,"")];
           if(chars.includes(char))chars.splice(chars.lastIndexOf(char),1);
-          else if(chars.length<9)chars.push(char);
+          else chars.push(char);
           libraryInput.value=chars.join("");
           queryLibrary();
         });
@@ -6291,7 +6538,8 @@
         clearTimeout(state.resultsTimer);
         if(library.open) library.close();
         $("#resultProgress").textContent = dayName(state.dayIndex)+(timedOut ? "　·　未完成" : "　·　归盘完成");
-        dom.resultsTitle.textContent = timedOut ? "时间到" : day().word;
+        dom.resultsTitle.classList.toggle("long-result",targets().length>9);
+        dom.resultsTitle.textContent = timedOut ? "时间到" : state.freeWord ? state.printedWord : day().word;
         if (timedOut) state.completedOrders = 0;
         $("#resultNote").textContent = timedOut ? "请再试一次" :
           (temporary ? "归档完成，仅本次打开有效" : "已收入我的字库");
@@ -6382,9 +6630,10 @@
         }
         const item={phase:state.phase,key,name,sample,word:state.freeWord};
         if(state.phase==="typeset"){
-          const slots=$$(".type-slot",dom.typeGrid);
           item.upright=$$(".placed-type.is-upright",dom.typeGrid).map(el=>el.dataset.index);
-          item.layout=state.placedOrder.map(id=>[id,slots.findIndex(s=>$(".placed-type",s)?.dataset.index===id)]);
+          item.frame=formeSpec;
+          const positions=new Map($$(".placed-type",dom.typeGrid).map(block=>[block.dataset.index,Number(block.parentElement.dataset.no)-1]));
+          item.layout=state.placedOrder.map(id=>[id,positions.get(id)]);
         }
         historySteps.push(item);
         updateMark();
@@ -6448,7 +6697,7 @@
       }
       function restoreSetting(item){
         state.freeWord=item.word;
-        prepareTypeset();
+        prepareTypeset(item.frame);
         if(item.key==="strips")return;
         for(const t of emptyTargets(dom.typeGrid,"bamboo"))fillTarget(dom.typeGrid,t);
         state.bigBambooDone=true;
@@ -6475,7 +6724,7 @@
         if(key==="rub"){
           state.brushProgress=100;
           dom.printTable.style.setProperty("--inked","1");
-          coverPaper();
+          waitForBrush(true);
         }
       }
       function restoreCare(step){
@@ -6575,13 +6824,13 @@
       tipBox.setAttribute("role","tooltip");
       document.body.append(tipBox);
       for(const [selector,label] of Object.entries({
-        "#wheelZone":"转轮排字盘 · 字头朝内，转到下方，点击字模取字。",
-        "#typeStage":"版框 · 反字从左列起排，印到纸上从右列读起。",
-        "#bigBamboo":"竹片 · 竖放在两列之间，低于字面，不会印出线条。",
-        "#lockWood":"木楔 · 在版框松动处楔紧，防止字模移位。",
-        "#blankSupply":"顶木与夹条 · 单格放顶木，连续空位用夹条填实。",
-        "#chooseLower":"下刷 · 蘸墨后在凸起的字面均匀刷墨。",
-        "#chooseUpper":"上刷 · 隔着纸来回轻擦，让墨迹转印到纸上。",
+        "#wheelZone":"字头朝内",
+        "#typeStage":"反字从左列起排",
+        "#bigBamboo":"竹片低于字面",
+        "#lockWood":"防止字模移位",
+        "#blankSupply":"顶木填单格，夹条填长空",
+        "#chooseLower":"蘸墨刷字面",
+        "#chooseUpper":"隔纸擦印",
         "#inkstone":"砚台 · 按住墨锭，顺时针研墨。",
         "#inkStick":"墨锭 · 在砚台里缓缓研出墨汁。",
         "#printTable":"印版 · 刷墨、覆纸，再用上刷擦印。",
@@ -6634,7 +6883,8 @@
         const item=e.target.closest("[data-tip],.loose-type,.placed-type,.blank-type,.tool-sample");
         const target=item?.closest(".tool")||item;
         if(!target || !target.closest(".scene.is-active") || target.matches("#printTable[data-tool],#printTable.is-revealed")) return hideToolTip();
-        const label=workText(target.dataset.tip || (target.matches(".blank-type")?"填空木块 · 占位留白。":"字模 · 字面凸起，刷墨后留下印迹。"));
+        if(held || target.closest("#careBoard") || target.matches(".loose-type,.placed-type,.blank-type,#inkStick,#inkstone,#printTable,#printStamp,#drawers"))return hideToolTip();
+        const label=workText(target.dataset.tip);
         if(tipTarget===target && !tipBox.hidden && label===tipBox.textContent) return;
         hideToolTip();
         tipTarget=target;
@@ -6657,17 +6907,17 @@
       window.addEventListener("blur",hideToolTip);
 
       // 只翻译界面，保留印文、昵称、自定义字框及字模。
-      const labels={"扶正字模":"Straighten type","点按或滑过歪斜的字模，逐枚扶正":"Tap or swipe across the tilted blocks to straighten them.","位置错误，请对准虚线":"Wrong position. Aim for the dashed guide.","位置错误，请放入虚线格":"Wrong position. Use the outlined cell.","位置错误，请放入虚线空位":"Wrong position. Fill the outlined space.","点按或滑过字面，刷去残墨。":"Tap or swipe over each piece to brush away the ink.","在浅色字上来回刷印":"Rub over the pale letters.","在浅色字上来回刷墨":"Ink the pale letters.","研磨进度":"Grinding","刷印":"Printing","全屏":"Full screen","点击高亮字模取字":"Pick the highlighted type","点盘中反字取字，点待取字定位":"Pick directly from the wheel, or tap a target to locate it.",
+      const labels={"先选竹片":"Select the bamboo strips","点选竖向虚线放入竹片":"Place a strip on each vertical guide","先选填空木块":"Select the spacers","点选虚线空位":"Tap the outlined space","先选垫纸":"Select the paper shim","点按偏低的字模":"Tap the low block","先选木楔":"Select the wedges","点选框边虚线放入木楔":"Tap each guide along the frame","先选墨锭":"Select the ink stick","先选下刷":"Select the ink brush","先选上刷":"Select the rubbing brush","先选软毛刷":"Select the soft brush","先选干布":"Select the cloth","点按或滑过字面":"Tap or sweep across the type","干透后再归盘":"Let the blocks dry before sorting","垫纸":"Paper shim","墨锭":"Ink stick","字头朝内":"Type faces inward","反字从左列起排":"Set reversed type from the left","竹片低于字面":"Strips sit below the type","防止字模移位":"Keeps type in place","顶木填单格，夹条填长空":"Blocks fill single gaps, bars fill longer ones","蘸墨刷字面":"Ink the raised faces","隔纸擦印":"Rub over the paper","扶正字模":"Straighten type","点按或滑过歪斜的字模，逐枚扶正":"Tap or swipe across the tilted blocks to straighten them.","位置错误，请对准虚线":"Wrong position. Aim for the dashed guide.","位置错误，请放入虚线格":"Wrong position. Use the outlined cell.","位置错误，请放入虚线空位":"Wrong position. Fill the outlined space.","点按或滑过字面，刷去残墨。":"Tap or swipe over each piece to brush away the ink.","在浅色字上来回刷印":"Rub over the pale letters.","在浅色字上来回刷墨":"Ink the pale letters.","研磨进度":"Grinding","刷印":"Printing","全屏":"Full screen","点击高亮字模取字":"Pick the highlighted type","点盘中反字取字，点待取字定位":"Pick directly from the wheel, or tap a target to locate it.",
         "第一天":"Day 1","不限时，可回看和重玩每一步":"Untimed · Review and replay any step","限时完成，解锁下一天":"Finish in time to unlock the next day",
         "接单":"Order","捡字":"Picking","字模入框":"Set type","填空":"Fill spaces","垫纸调平":"Level type","研墨":"Grind ink","归档":"File type","逐块取字":"Lift type",
                 "木楔":"Wedge","竹片":"Bamboo","字模夹":"Tweezers","软毛刷":"Brush","干布":"Cloth","晾架":"Rack","字盘":"Tray",
-        "取字":"Pick type","输入正字或点击字模，最多九枚，可重复用字。":"Type or select up to nine characters. Repeats are allowed.",
+        "取字":"Pick type","输入正字或点选字模，版框随字数扩展。":"Type or select characters. The frame expands to fit.",
         "取出所选字模，继续本单。":"Pick the selected type for this order.",
         "先选好字模，回到选择页后可在自由排字中使用。":"Save these pieces for free play when you return to the menu.",
         "字模已留在自由排字中":"Type saved for free play.",
         "点击下刷蘸墨":"Select the lower brush to ink the type.",
         "点击上刷，覆纸刷印":"Choose the upper brush to lay the paper.",
-        "点一下框边的木楔，或向外拖出。":"Tap or pull the wedges out of the frame.",
+        "点按或向外拖出":"Tap or pull the wedges out of the frame.",
         "暂存字模":"Save selection",
         "首页":"Home","个人字库":"My library","我的字库":"My library","自由排字":"Free play",
         "从第一日开始":"Start from day 1","归盘":"Return the type","转轮排字盘":"Revolving type trays",
@@ -6683,7 +6933,8 @@
         "限时完成归盘，开启下一日":"Return the type in time to unlock the next day.",
         "取错字，再试一次":"Wrong piece. Try again.",
         "重玩保留字库和已解锁的天数":"Replaying keeps your library and unlocked days.",
-        "从字库选取一至九枚字模，位置由你决定。":"Choose up to nine pieces of type and arrange them as you like.",
+        "换一组":"More","任选字模，拖入任意空格":"Drag any block into any empty cell.","请拖到空格中":"Choose an empty cell.",
+        "从字库选取字模，按顺序入框。":"Select type from your library and place it in order.",
         "返回":"Back","开始排字":"Set type","接单取字":"Accept order","点击待取字定位":"Tap a character to locate it",
         "已取齐":"All pieces collected","全盘":"All","氵旁":"氵","木旁":"木","火旁":"火",
         "撤回上一枚":"Undo last piece","竹片分行":"Bamboo strips","木楔固定":"Wooden wedges",
@@ -6702,7 +6953,7 @@
         "从左列开始，自上而下排字":"Start at the top left and work down.",
         "左列排满，向右接排":"Continue in the next column to the right.",
         "用顶木或夹条填实空位":"Fill open spaces with wooden blocks or strips.",
-        "把两根竹片拖入竖缝":"Place both strips in the vertical gaps.",
+        "把竹片逐根放入竖缝":"Place a strip in each vertical gap.",
         "在偏低的字模下垫纸调平":"Slip paper under the low piece to level it.",
         "拖动木楔，锁紧框边":"Drag a wedge to the dashed frame edge.",
         "固定完成，接下来就可以印刷了":"The type is locked and ready to print.",
@@ -6715,8 +6966,8 @@
         "拆版，归盘":"Disassemble","印刷完成":"Print complete","完成":"Done",
         "拆版":"Unlock","刷洗":"Wash","擦干":"Blot","阴干":"Dry","归格":"File",
         "抽出木楔":"Remove wedges","拖入另一枚木楔":"Secure the remaining loose edge.",
-        "抽出竹片":"Remove strips","点一下竖向竹片，或向上拖出。":"Tap or pull up each bamboo strip.",
-        "点字模，逐块取下。":"Tap each piece to lift it out.",
+        "抽出竹片":"Remove strips","点按或向上拖出":"Tap or pull up each bamboo strip.",
+        "逐枚点取":"Tap each piece to lift it out.",
         "清水刷洗":"Brush clean","点按或滑过字面，吸干水分。":"Tap or swipe over each piece to blot it dry.",
         "干布吸水":"Blot the type","正在通风阴干，干透后再归盘。":"Air drying in the shade before storage.",
         "通风阴干":"Air dry","字模已干透，旧字放回原格。":"Let the type dry in the shade. Heat and direct sun can crack the wood.",
@@ -6737,7 +6988,7 @@
         "再排一次":"Set more type","自由排字　·　归盘完成":"Free play · Type returned","返回选择":"Back to menu",
         "已放回字库":"Returned to your library.","返回当前工序":"Resume","请先选字":"Choose some type first.",
         "请先顺时针研墨":"Grind the ink clockwise first.","请先把所有字模放进字框":"File every piece first.",
-        "版框最多放九枚字模":"The frame holds nine pieces.","取错字，扣 4 秒":"Wrong piece. Four seconds deducted.",
+        "取错字，扣 4 秒":"Wrong piece. Four seconds deducted.",
         "请输入偏旁或特征":"Enter a radical or feature.","已有同名字框，可直接放入":"That tray already exists.",
         "转轮排字盘 · 字头朝内，转到下方，点击字模取字。":"Turn the tray to read the type at the bottom. Tap a block to pick it up.",
         "版框 · 反字从左列起排，印到纸上从右列读起。":"Frame · Start on the left so the print reads from the right.",
@@ -6813,8 +7064,8 @@
         }
         dom.app.lang=library.lang=englishMode?"en":"zh-CN";
         $("#boxName").placeholder=englishMode?"Rhyme, radical or feature":"韵部、偏旁或特征";
-        backStep.textContent=englishMode?"Back":"上一步";
-      nextStep.textContent=englishMode?"Next":"下一步";
+
+
       backStep.setAttribute("aria-label",englishMode?"Previous step":"上一步");
         nextStep.setAttribute("aria-label",englishMode?"Next step":"下一步");
         $("#closeLibrary").setAttribute("aria-label",englishMode?"Close":"关闭");
